@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أنا بطل الحكاية | قصص مميزة .. تلوين ممتع .. وقيم أجمل</title>
-  <meta name="description" content="قصص أطفال مخصصة وكراسات تلوين مطبوعة باسم وصورة طفلك. خلّي طفلك يعيش المغامرة ويكون هو بطل الحكاية!" />
+  <title>أنا بطل الحكاية | قصص مميزة.. تلوين ممتع.. وقيم أجمل</title>
+  <meta name="description" content="قصص أطفال مخصصة وكراسات تلوين مطبوعة باسم وصورة طفلك. اجعل طفلك بطل حكايته المفضلة!" />
 
-  <!-- Google Fonts: Cairo -->
+  <!-- Google Fonts: Cairo & Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,19 +18,22 @@
       theme: {
         extend: {
           fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
           },
           colors: {
-            brandBlue: '#1B65D6',
-            brandYellow: '#FBBF24',
-            brandPink: '#EC4899',
-            brandPurple: '#7C3AED',
-            brandGreen: '#10B981',
-            brandCream: '#FFFDF7',
+            royalBlue: '#1A4B8C',
+            deepNavy: '#0F2E5A',
+            sunnyGold: '#FBBF24',
+            warmAmber: '#F59E0B',
+            playfulPink: '#EC4899',
+            freshGreen: '#10B981',
+            softSky: '#F8FAFC',
+            softCream: '#FFFBEB',
           },
           boxShadow: {
-            soft: '0 10px 30px -10px rgba(27, 101, 214, 0.14)',
-            card: '0 12px 32px -8px rgba(15, 23, 42, 0.08)',
+            soft: '0 10px 30px -10px rgba(26, 75, 140, 0.14)',
+            card: '0 12px 32px -8px rgba(15, 46, 90, 0.08)',
           }
         }
       }
@@ -39,13 +42,12 @@
 
   <style>
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #FFFDF7;
-      color: #1E293B;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F2E5A;
       overflow-x: hidden;
     }
 
-    /* Subtle floating animation for hero emblem */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-8px); }
@@ -54,7 +56,6 @@
       animation: floatSlow 4.5s ease-in-out infinite;
     }
 
-    /* Custom scrollbar for topic list */
     .topics-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -68,108 +69,107 @@
     }
   </style>
 </head>
-<body class="bg-brandCream text-slate-800 antialiased selection:bg-brandYellow/40 selection:text-slate-900">
+<body class="bg-softSky text-deepNavy antialiased selection:bg-sunnyGold/40 selection:text-deepNavy pb-20 md:pb-0">
 
-  <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-amber-100 shadow-sm">
+  <!-- ==================== 1. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
       <!-- Brand Logo + Fallback -->
       <a href="#top" class="flex items-center gap-2.5 group">
         <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0">
           <img
             src="103331.png"
-            alt="أنا بطل الحكاية"
-            class="w-full h-full object-contain rounded-full shadow-sm border-2 border-brandYellow bg-white"
+            alt="شعار أنا بطل الحكاية"
+            class="w-full h-full object-contain rounded-full shadow-sm border-2 border-sunnyGold bg-white"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <!-- Fallback SVG Emblem -->
-          <div style="display:none;" class="w-full h-full rounded-full bg-gradient-to-br from-brandBlue via-brandPurple to-brandPink p-1 shadow-md items-center justify-center border-2 border-brandYellow">
-            <svg viewBox="0 0 64 64" class="w-9 h-9 text-brandYellow" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div style="display:none;" class="w-full h-full rounded-full bg-gradient-to-br from-royalBlue via-deepNavy to-playfulPink p-1 shadow-md items-center justify-center border-2 border-sunnyGold">
+            <svg viewBox="0 0 64 64" class="w-9 h-9 text-sunnyGold" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M14 26L22 14L32 23L42 14L50 26L46 34H18L14 26Z" fill="#FBBF24" stroke="#FFF" stroke-width="2" stroke-linejoin="round"/>
               <path d="M12 38C18 35 26 35 32 39C38 35 46 35 52 38V52C46 49 38 49 32 53C26 49 18 49 12 52V38Z" fill="#FFF" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
             </svg>
           </div>
         </div>
         <div class="leading-tight">
-          <span class="block text-lg sm:text-xl font-black text-brandBlue tracking-tight">أنا بطل الحكاية</span>
-          <span class="hidden sm:block text-xs font-semibold text-slate-500">قصص مميزة .. تلوين ممتع .. وقيم أجمل</span>
+          <span class="block text-lg sm:text-xl font-black text-royalBlue tracking-tight">أنا بطل الحكاية</span>
+          <span class="hidden sm:block text-xs font-bold text-slate-500">قصص مميزة.. تلوين ممتع.. وقيم أجمل</span>
         </div>
       </a>
 
-      <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
-        <a href="#products" class="hover:text-brandBlue transition-colors">المميزات</a>
-        <a href="#how-it-works" class="hover:text-brandBlue transition-colors">خطوات الطلب</a>
-        <a href="#reviews" class="hover:text-brandBlue transition-colors">آراء العملاء</a>
-        <a href="#faq" class="hover:text-brandBlue transition-colors">الأسئلة الشائعة</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-extrabold text-slate-600">
+        <a href="#products" class="hover:text-royalBlue transition-colors">المنتجات والأسعار</a>
+        <a href="#how-it-works" class="hover:text-royalBlue transition-colors">كيف نعمل</a>
+        <a href="#reviews" class="hover:text-royalBlue transition-colors">آراء الأمهات</a>
+        <a href="#faq" class="hover:text-royalBlue transition-colors">الأسئلة الشائعة</a>
       </nav>
 
-      <!-- Primary CTA -->
-      <a href="#order-section" class="inline-flex items-center gap-2 bg-gradient-to-l from-brandBlue to-brandPurple hover:opacity-95 text-white font-extrabold text-sm sm:text-base px-4 sm:px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95">
-        <span>اطلب الآن</span>
+      <!-- Primary Navbar CTA -->
+      <a href="#order-section" class="inline-flex items-center gap-2 bg-gradient-to-l from-royalBlue to-deepNavy hover:opacity-95 text-white font-extrabold text-xs sm:text-sm md:text-base px-4 sm:px-6 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95">
+        <span>اطلب قصة طفلك الآن</span>
         <span aria-hidden="true">✨</span>
       </a>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-blue-50/80 via-amber-50/40 to-brandCream">
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-softCream via-blue-50/50 to-softSky">
     <!-- Decorative Blobs -->
-    <div class="pointer-events-none absolute -top-20 -right-20 w-72 h-72 bg-brandYellow/20 rounded-full blur-3xl"></div>
-    <div class="pointer-events-none absolute top-32 -left-24 w-80 h-80 bg-brandPink/15 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-sunnyGold/25 rounded-full blur-3xl"></div>
+    <div class="pointer-events-none absolute top-32 -left-24 w-80 h-80 bg-playfulPink/15 rounded-full blur-3xl"></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <!-- Text Content -->
         <div class="lg:col-span-7 text-center lg:text-right">
-          <div class="inline-flex items-center gap-2 bg-white border border-amber-200 text-amber-700 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
+          <div class="inline-flex items-center gap-2 bg-white border border-amber-200 text-warmAmber font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm mb-5">
             <span>👑</span>
-            <span>قصص مميزة .. تلوين ممتع .. وقيم أجمل</span>
+            <span>قصص مميزة.. تلوين ممتع.. وقيم أجمل</span>
           </div>
 
-          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-black text-slate-900 leading-tight mb-5">
-            خلّي طفلك يعيش المغامرة..
-            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-brandBlue via-brandPurple to-brandPink mt-1">
-              ويكون هو بطل الحكاية!
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-black text-deepNavy leading-tight mb-5">
+            اجعل طفلك بطل
+            <span class="block text-transparent bg-clip-text bg-gradient-to-l from-royalBlue via-playfulPink to-warmAmber mt-1">
+              حكايته المفضلة!
             </span>
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-7 font-semibold">
-            بنحوّل صورة طفلك الحقيقية لشخصية كرتونية مبهجة بتظهر باسمه وصورته على الغلاف وفي كل صفحة داخل كتاب مطبوع بجودة فاخرة — هدية مميزة تزرع فيه حب القراءة وتبعده عن الشاشات.
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 font-bold font-tajawal">
+            تخيّل فرحة طفلك لما يمسك كتابه المطبوع ويشوف اسمه وشخصيته الكرتونية المستوحاة من صورته الحقيقية على الغلاف وفي كل صفحة! تجربة فريدة تزرع فيه حب القراءة، تعزز ثقته بنفسه، وتبعده عن الشاشات.
           </p>
 
-          <!-- CTA Buttons -->
+          <!-- Hero CTA Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 mb-8">
-            <a href="#order-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-l from-brandBlue to-brandPurple text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+            <a href="#order-section" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-l from-royalBlue to-deepNavy hover:opacity-95 text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
               <span>صمّم كتاب طفلك الآن</span>
               <span>📖</span>
             </a>
-            <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-slate-800 border-2 border-amber-300 font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-sm transition-all">
-              <span>تعرّف على المنتجات والأسعار</span>
-              <span>✨</span>
+            <a href="#products" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-softCream text-deepNavy border-2 border-sunnyGold font-extrabold text-base sm:text-lg px-7 py-4 rounded-2xl shadow-sm transition-all">
+              <span>تصفح المنتجات والأسعار</span>
+              <span>🎨</span>
             </a>
           </div>
 
-          <!-- Trust Highlights -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2.5 text-xs sm:text-sm font-bold text-slate-700">
-            <span class="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/80">
-              <span class="text-brandGreen">✔</span> طباعة فاخرة ألوان زاهية
+          <!-- Key Trust Badges -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm font-extrabold text-slate-700">
+            <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-sm">
+              <span class="text-freshGreen">✔</span> طباعة ألوان زاهية عالية الجودة
             </span>
-            <span class="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/80">
-              <span class="text-brandGreen">✔</span> شخصيته الكرتونية من صورته الحقيقية
+            <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-sm">
+              <span class="text-freshGreen">✔</span> مخصصة 100% باسم وصورة طفلك
             </span>
-            <span class="inline-flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/80">
-              <span class="text-brandGreen">✔</span> توصيل لحد باب البيت
+            <span class="inline-flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-full border border-slate-200/80 shadow-sm">
+              <span class="text-freshGreen">✔</span> توصيل لحد باب البيت
             </span>
           </div>
         </div>
 
-        <!-- Visual Showcase Card -->
+        <!-- Logo Showcase Card -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-sm">
-            <div class="animate-float bg-white rounded-[2.5rem] p-5 sm:p-6 shadow-2xl border-4 border-brandYellow/80 relative">
-              <!-- Logo Showcase -->
-              <div class="aspect-square rounded-[2rem] bg-gradient-to-br from-blue-50 via-amber-50 to-pink-50 flex items-center justify-center p-4 overflow-hidden">
+            <div class="animate-float bg-white rounded-[2.5rem] p-5 sm:p-6 shadow-2xl border-4 border-sunnyGold relative">
+              <div class="aspect-square rounded-[2rem] bg-gradient-to-br from-blue-50 via-softCream to-pink-50 flex items-center justify-center p-4 overflow-hidden">
                 <img
                   src="103331.png"
                   alt="شعار أنا بطل الحكاية"
@@ -177,22 +177,21 @@
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                 />
                 <!-- Stylized Storybook Emblem Fallback -->
-                <div style="display:none;" class="flex-col items-center justify-center text-center p-6 w-full h-full rounded-[1.75rem] bg-gradient-to-br from-brandBlue via-brandPurple to-brandPink text-white shadow-inner">
-                  <div class="w-24 h-24 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center mb-4 border-4 border-brandYellow shadow-lg">
+                <div style="display:none;" class="flex-col items-center justify-center text-center p-6 w-full h-full rounded-[1.75rem] bg-gradient-to-br from-royalBlue via-deepNavy to-playfulPink text-white shadow-inner">
+                  <div class="w-24 h-24 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center mb-4 border-4 border-sunnyGold shadow-lg">
                     <span class="text-5xl">👑</span>
                   </div>
-                  <div class="text-3xl font-black text-brandYellow drop-shadow">أنا بطل</div>
+                  <div class="text-3xl font-black text-sunnyGold drop-shadow">أنا بطل</div>
                   <div class="text-3xl font-black text-white drop-shadow mb-2">الحكاية</div>
                   <div class="text-xs font-bold bg-white/20 px-3 py-1 rounded-full">قصص مميزة • تلوين ممتع • قيم أجمل</div>
                 </div>
               </div>
 
-              <!-- Floating Price Pill -->
-              <div class="absolute -bottom-4 -right-3 bg-brandGreen text-white font-black text-sm px-4 py-2 rounded-2xl shadow-lg border-2 border-white">
+              <!-- Floating Pills -->
+              <div class="absolute -bottom-4 -right-3 bg-freshGreen text-white font-black text-sm px-4 py-2 rounded-2xl shadow-lg border-2 border-white">
                 تبدأ من 99 ج.م 🎉
               </div>
-              <!-- Floating Age Pill -->
-              <div class="absolute -top-3 -left-3 bg-brandPink text-white font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-2xl shadow-lg border-2 border-white">
+              <div class="absolute -top-3 -left-3 bg-playfulPink text-white font-black text-xs sm:text-sm px-3.5 py-1.5 rounded-2xl shadow-lg border-2 border-white">
                 من 3 إلى 10 سنوات ⭐
               </div>
             </div>
@@ -202,168 +201,402 @@
     </div>
   </section>
 
-  <!-- ==================== PRODUCTS & VALUE SECTION ==================== -->
-  <section id="products" class="py-14 sm:py-20 bg-white">
+  <!-- ==================== 3. PRODUCTS & PRICES SECTION ==================== -->
+  <section id="products" class="py-14 sm:py-20 bg-white border-t border-slate-100">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block text-brandPurple font-extrabold text-sm bg-purple-50 px-4 py-1 rounded-full mb-3">ليه الأمهات بتختارنا؟</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-3">منتجات مطبوعة مصممة خصيصاً لطفلك</h2>
-        <p class="text-slate-600 font-semibold text-sm sm:text-base">كل كتاب بيتصمم من الصفر باسم طفلك وشخصيته الكرتونية المستوحاة من صورته الحقيقية</p>
+        <span class="inline-block text-royalBlue font-extrabold text-sm bg-blue-50 px-4 py-1.5 rounded-full mb-3">المنتجات والأسعار 📚</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-deepNavy mb-3">اختار الهدية اللي هتسعد طفلك</h2>
+        <p class="text-slate-600 font-bold text-sm sm:text-base font-tajawal">كل كتاب مطبوع بألوان زاهية وتصميم مخصص باسم طفلك وشخصيته الكرتونية</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Card 1: Coloring Book -->
-        <div class="bg-gradient-to-b from-purple-50/70 to-white rounded-3xl p-6 sm:p-7 border-2 border-purple-100 shadow-card hover:-translate-y-1 transition-all flex flex-col">
+        <div class="bg-gradient-to-b from-amber-50/70 to-white rounded-3xl p-6 border-2 border-amber-200/80 shadow-card hover:-translate-y-1 transition-all flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 rounded-2xl bg-brandPurple/15 text-3xl flex items-center justify-center">🎨</div>
+            <div class="w-14 h-14 rounded-2xl bg-sunnyGold/20 text-3xl flex items-center justify-center">🎨</div>
             <div class="text-left">
-              <span class="block text-2xl font-black text-brandPurple">99 ج.م</span>
-              <span class="text-xs font-bold text-slate-500">15 صفحة مطبوعة</span>
+              <span class="block text-2xl font-black text-warmAmber">99 ج.م</span>
+              <span class="text-xs font-extrabold text-slate-500">15 صفحة</span>
             </div>
           </div>
-          <h3 class="text-xl font-black text-slate-900 mb-2">كراسة التلوين المخصصة</h3>
-          <p class="text-slate-600 text-sm leading-relaxed font-semibold mb-5 flex-1">
-            غلاف ملوّن باسم الطفل وصورته الكرتونية + 15 صفحة تلوين متنوعة مناسبة لسنه تنمّي التركيز والخيال وتبعده عن الشاشات، مع إمكانية إضافة هواياته المفضلة.
+          <h3 class="text-lg font-black text-deepNavy mb-2">كراسة التلوين المخصصة</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-semibold font-tajawal mb-5 flex-1">
+            غلاف ملون وجذاب باسم الطفل وشخصيته الكرتونية، وصفحات تلوين متنوعة تناسب سنه وتنمّي خياله وتركيزه كبديل ممتع للشاشات.
           </p>
-          <a href="#order-section" onclick="quickSelectProduct('coloring')" class="w-full text-center bg-brandPurple hover:bg-purple-700 text-white font-extrabold py-3 rounded-xl transition-colors">
-            اختار كراسة التلوين
-          </a>
+          <button type="button" onclick="quickSelectProduct('coloring')" class="w-full text-center bg-warmAmber hover:bg-amber-600 text-white font-extrabold py-3 rounded-xl shadow-sm transition-colors">
+            اطلب كراسة التلوين
+          </button>
         </div>
 
-        <!-- Card 2: Fun & Adventure Stories -->
-        <div class="bg-gradient-to-b from-blue-50/80 to-white rounded-3xl p-6 sm:p-7 border-2 border-brandBlue/30 shadow-card hover:-translate-y-1 transition-all flex flex-col relative">
-          <span class="absolute -top-3 left-6 bg-brandYellow text-slate-900 text-xs font-black px-3 py-1 rounded-full shadow-sm">الأكثر طلباً ⭐</span>
+        <!-- Card 2: Fun & Adventure Stories (Most Popular) -->
+        <div class="bg-gradient-to-b from-blue-50/90 to-white rounded-3xl p-6 border-2 border-royalBlue shadow-card hover:-translate-y-1 transition-all flex flex-col relative">
+          <span class="absolute -top-3.5 left-5 bg-sunnyGold text-deepNavy text-xs font-black px-3.5 py-1 rounded-full shadow-sm border border-amber-300">الأكثر طلباً ⭐</span>
           <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 rounded-2xl bg-brandBlue/15 text-3xl flex items-center justify-center">🚀</div>
+            <div class="w-14 h-14 rounded-2xl bg-royalBlue/15 text-3xl flex items-center justify-center">🚀</div>
             <div class="text-left">
-              <span class="block text-2xl font-black text-brandBlue">150 ج.م</span>
-              <span class="text-xs font-bold text-slate-500">20 صفحة مطبوعة</span>
+              <span class="block text-2xl font-black text-royalBlue">150 ج.م</span>
+              <span class="text-xs font-extrabold text-slate-500">20 صفحة</span>
             </div>
           </div>
-          <h3 class="text-xl font-black text-slate-900 mb-2">القصص المسلية والمغامرات</h3>
-          <p class="text-slate-600 text-sm leading-relaxed font-semibold mb-5 flex-1">
-            طفلك هو البطل الحقيقي في مغامرة مشوقة تناسب عمره! 40 موضوع مغامرة مختلف تزرع فيه حب القراءة والخيال وتزود ثقته بنفسه مع كل صفحة.
+          <h3 class="text-lg font-black text-deepNavy mb-2">القصص المسلية والمغامرات</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-semibold font-tajawal mb-5 flex-1">
+            طفلك هو بطل المغامرة الحقيقي في رحلات مشوّقة تنمّي خياله وحبه للقراءة، بـ 40 موضوعاً مصمماً لكل مرحلة عمرية من 3 إلى 10 سنوات.
           </p>
-          <a href="#order-section" onclick="quickSelectProduct('fun')" class="w-full text-center bg-brandBlue hover:bg-blue-700 text-white font-extrabold py-3 rounded-xl transition-colors">
-            اختار قصة مسلية
-          </a>
+          <button type="button" onclick="quickSelectProduct('fun')" class="w-full text-center bg-royalBlue hover:bg-deepNavy text-white font-extrabold py-3 rounded-xl shadow-sm transition-colors">
+            اختر قصة مسلية
+          </button>
         </div>
 
         <!-- Card 3: Educational Stories -->
-        <div class="bg-gradient-to-b from-pink-50/70 to-white rounded-3xl p-6 sm:p-7 border-2 border-pink-100 shadow-card hover:-translate-y-1 transition-all flex flex-col">
+        <div class="bg-gradient-to-b from-pink-50/80 to-white rounded-3xl p-6 border-2 border-pink-200 shadow-card hover:-translate-y-1 transition-all flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 rounded-2xl bg-brandPink/15 text-3xl flex items-center justify-center">💖</div>
+            <div class="w-14 h-14 rounded-2xl bg-playfulPink/15 text-3xl flex items-center justify-center">💖</div>
             <div class="text-left">
-              <span class="block text-2xl font-black text-brandPink">150 ج.م</span>
-              <span class="text-xs font-bold text-slate-500">20 صفحة مطبوعة</span>
+              <span class="block text-2xl font-black text-playfulPink">150 ج.م</span>
+              <span class="text-xs font-extrabold text-slate-500">20 صفحة</span>
             </div>
           </div>
-          <h3 class="text-xl font-black text-slate-900 mb-2">القصص التربوية وتعديل السلوك</h3>
-          <p class="text-slate-600 text-sm leading-relaxed font-semibold mb-5 flex-1">
-            تعديل سلوك أو غرس عادة إيجابية بشكل غير مباشر ومحبب، لأن الطفل بيشوف نفسه القدوة داخل القصة. 60 موضوع تربوي مقسمين بدقة حسب السن.
+          <h3 class="text-lg font-black text-deepNavy mb-2">القصص التربوية وتعديل السلوك</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-semibold font-tajawal mb-5 flex-1">
+            عالج السلوكيات وازرع العادات الإيجابية (مثل الصدق، الشجاعة، حب الصلاة، تنظيم الوقت، الثقة بالنفس) بأسلوب قصصي محبب يرى فيه طفلك نفسه بطلاً يقتدي به، بـ 60 موضوعاً تربوياً حسب السن.
           </p>
-          <a href="#order-section" onclick="quickSelectProduct('edu')" class="w-full text-center bg-brandPink hover:bg-pink-600 text-white font-extrabold py-3 rounded-xl transition-colors">
-            اختار قصة تربوية
-          </a>
+          <button type="button" onclick="quickSelectProduct('edu')" class="w-full text-center bg-playfulPink hover:bg-pink-600 text-white font-extrabold py-3 rounded-xl shadow-sm transition-colors">
+            اختر قصة تربوية
+          </button>
         </div>
-      </div>
 
-      <!-- Teaser Badge for Islamic Stories -->
-      <div class="mt-8 bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-right">
-        <span class="bg-brandGreen text-white text-xs font-black px-3 py-1 rounded-full">قريباً 🌙</span>
-        <p class="text-sm sm:text-base font-bold text-emerald-900">
-          قسم <span class="font-black">القصص الإسلامية</span> — بطريقة تمزج بين التشويق والخيال والعبرة!
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== HOW IT WORKS (3 STEPS) ==================== -->
-  <section id="how-it-works" class="py-12 sm:py-16 bg-gradient-to-b from-amber-50/40 to-white border-t border-amber-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-10">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">كيف تطلب في 3 خطوات بسيطة؟</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="bg-blue-50/60 rounded-2xl p-6 text-center border border-blue-100">
-          <div class="w-12 h-12 mx-auto rounded-full bg-brandBlue text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">1</div>
-          <h3 class="font-black text-lg text-slate-900 mb-1.5">اختار السن والموضوع</h3>
-          <p class="text-sm font-semibold text-slate-600">اكتب اسم طفلك، اختار الفئة العمرية، والموضوع المناسب من مكتبتنا.</p>
-        </div>
-        <div class="bg-purple-50/60 rounded-2xl p-6 text-center border border-purple-100">
-          <div class="w-12 h-12 mx-auto rounded-full bg-brandPurple text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">2</div>
-          <h3 class="font-black text-lg text-slate-900 mb-1.5">ابعت الطلب وصورته على واتساب</h3>
-          <p class="text-sm font-semibold text-slate-600">بضغطة زر بيتجهز ملف الطلب بالكامل وتبعته ومعاه صورة طفلك على واتساب.</p>
-        </div>
-        <div class="bg-emerald-50/60 rounded-2xl p-6 text-center border border-emerald-100">
-          <div class="w-12 h-12 mx-auto rounded-full bg-brandGreen text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">3</div>
-          <h3 class="font-black text-lg text-slate-900 mb-1.5">نصمم ونطبع ونوصلها لبيتك</h3>
-          <p class="text-sm font-semibold text-slate-600">بنجهز التصميمات ونطبعها بأعلى جودة وتوصلك لحد باب البيت.</p>
+        <!-- Card 4: Islamic Stories (Coming Soon) -->
+        <div class="bg-gradient-to-b from-emerald-50/70 to-white rounded-3xl p-6 border-2 border-dashed border-emerald-300 shadow-sm flex flex-col relative">
+          <span class="absolute -top-3.5 left-5 bg-freshGreen text-white text-xs font-black px-3.5 py-1 rounded-full shadow-sm">قريباً 🌙</span>
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-14 h-14 rounded-2xl bg-freshGreen/15 text-3xl flex items-center justify-center">🕌</div>
+            <div class="text-left">
+              <span class="block text-sm font-black text-freshGreen">قريباً جداً</span>
+            </div>
+          </div>
+          <h3 class="text-lg font-black text-deepNavy mb-2">القصص الإسلامية</h3>
+          <p class="text-slate-600 text-sm leading-relaxed font-semibold font-tajawal mb-5 flex-1">
+            قصص إسلامية مشوّقة تمزج بين الخيال والعبرة والقيم الدينية الأصيلة بأسلوب قريب من قلب طفلك.
+          </p>
+          <div class="w-full text-center bg-emerald-100 text-emerald-800 font-extrabold py-3 rounded-xl text-sm cursor-not-allowed">
+            متاحة قريباً بإذن الله
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== INTERACTIVE 4-STEP ORDER SYSTEM ==================== -->
-  <section id="order-section" class="py-14 sm:py-20 bg-gradient-to-b from-blue-50/60 via-brandCream to-amber-50/40 border-t border-blue-100">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <!-- Section Header -->
+  <!-- ==================== 4. WHY PARENTS LOVE US + HOW IT WORKS ==================== -->
+  <section id="how-it-works" class="py-14 sm:py-20 bg-gradient-to-b from-softCream/70 to-softSky border-t border-amber-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Emotional Benefits -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-playfulPink font-extrabold text-sm bg-pink-50 px-4 py-1.5 rounded-full mb-3">ليه الأمهات بتحب «أنا بطل الحكاية»؟</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-deepNavy">أكتر من مجرد قصة.. دي ذكرى هتعيش معاه</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-3xl flex items-center justify-center mb-3">📵</div>
+          <h3 class="font-black text-deepNavy text-base mb-1.5">بديل ممتع للشاشات</h3>
+          <p class="text-sm font-semibold text-slate-600 font-tajawal">بيخلي طفلك يتحمس يمسك الكتاب ويلوّن ويقرأ بدل الموبايل والتابلت.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-50 text-3xl flex items-center justify-center mb-3">🌟</div>
+          <h3 class="font-black text-deepNavy text-base mb-1.5">يعزز ثقة الطفل بنفسه</h3>
+          <p class="text-sm font-semibold text-slate-600 font-tajawal">لما يشوف نفسه بطل شجاع وذكي في القصة، ثقته في قدراته بتكبر يوم بعد يوم.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-3xl flex items-center justify-center mb-3">🎁</div>
+          <h3 class="font-black text-deepNavy text-base mb-1.5">هدية استثنائية لا تُنسى</h3>
+          <p class="text-sm font-semibold text-slate-600 font-tajawal">أجمل هدية عيد ميلاد أو نجاح، مخصصة ليه لوحده ومش متكررة عند حد تاني.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-3xl flex items-center justify-center mb-3">🔒</div>
+          <h3 class="font-black text-deepNavy text-base mb-1.5">خصوصية تامة لصور الأطفال</h3>
+          <p class="text-sm font-semibold text-slate-600 font-tajawal">صورته بتتبعت مباشرة على واتساب للتصميم فقط وتُحذف تماماً بعد التسليم.</p>
+        </div>
+      </div>
+
+      <!-- How It Works (3 Clear Steps) -->
+      <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-card border border-blue-100">
+        <div class="text-center mb-8">
+          <h3 class="text-2xl sm:text-3xl font-black text-deepNavy">كيف تطلب في 3 خطوات سهلة؟</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-blue-50/60 rounded-2xl p-6 text-center border border-blue-100">
+            <div class="w-12 h-12 mx-auto rounded-full bg-royalBlue text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">1</div>
+            <h4 class="font-black text-lg text-deepNavy mb-1.5">اختار السن والموضوع</h4>
+            <p class="text-sm font-semibold text-slate-600 font-tajawal">اكتب اسم طفلك، اختار الفئة العمرية، والموضوع المناسب في النموذج بالأسفل.</p>
+          </div>
+          <div class="bg-emerald-50/60 rounded-2xl p-6 text-center border border-emerald-100">
+            <div class="w-12 h-12 mx-auto rounded-full bg-freshGreen text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">2</div>
+            <h4 class="font-black text-lg text-deepNavy mb-1.5">أرسل للواتساب وأرفق الصورة</h4>
+            <p class="text-sm font-semibold text-slate-600 font-tajawal">اضغط إرسال لواتساب وأرفق صورة واضحة لطفلك في نفس المحادثة مباشرة.</p>
+          </div>
+          <div class="bg-amber-50/70 rounded-2xl p-6 text-center border border-amber-200/70">
+            <div class="w-12 h-12 mx-auto rounded-full bg-warmAmber text-white font-black text-xl flex items-center justify-center mb-3 shadow-md">3</div>
+            <h4 class="font-black text-lg text-deepNavy mb-1.5">نصمم ونطبع ونوصل لبيتك</h4>
+            <p class="text-sm font-semibold text-slate-600 font-tajawal">نجهّز التصميم ونراجعه بعناية ثم نطبع الكتاب بأعلى جودة ونوصله لحد باب بيتك.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CUSTOMER REVIEWS / SOCIAL PROOF ==================== -->
+  <section id="reviews" class="py-14 sm:py-20 bg-white border-t border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-warmAmber font-extrabold text-sm bg-amber-50 px-4 py-1.5 rounded-full mb-3">آراء الأمهات ❤️</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-deepNavy mb-2">فرحة أطفالنا هي أجمل شهادة لينا</h2>
+        <p class="text-slate-600 font-bold text-sm sm:text-base font-tajawal">تقييمات حقيقية من أمهات جربوا قصص وكراسات «أنا بطل الحكاية»</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="bg-softCream/60 rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-sunnyGold text-base mb-2.5 tracking-widest">★★★★★</div>
+            <p class="text-sm font-bold text-slate-700 leading-relaxed font-tajawal mb-5">
+              «حمزة طار من الفرحة لما شاف نفسه بطل قصة مملكة الديناصورات! كل يوم قبل النوم يطلب نقرأها، والطباعة والألوان تحفة والورق خامته ممتازة جداً.»
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-amber-100/80">
+            <div class="w-10 h-10 rounded-full bg-royalBlue/15 text-royalBlue font-black flex items-center justify-center">ح</div>
+            <div>
+              <div class="text-sm font-black text-deepNavy">أم حمزة</div>
+              <div class="text-xs font-bold text-slate-500">القاهرة • عمر الطفل 5 سنوات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-softCream/60 rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-sunnyGold text-base mb-2.5 tracking-widest">★★★★★</div>
+            <p class="text-sm font-bold text-slate-700 leading-relaxed font-tajawal mb-5">
+              «طلبت لفريدة قصة الثقة بالنفس والتعبير عن الرأي، بجد فرقت معاها جداً وبقت فخورة بنفسها وبتحكي قصتها لكل صحابها في المدرسة.»
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-amber-100/80">
+            <div class="w-10 h-10 rounded-full bg-playfulPink/15 text-playfulPink font-black flex items-center justify-center">ف</div>
+            <div>
+              <div class="text-sm font-black text-deepNavy">أم فريدة</div>
+              <div class="text-xs font-bold text-slate-500">الإسكندرية • عمر الطفلة 8 سنوات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-softCream/60 rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-sunnyGold text-base mb-2.5 tracking-widest">★★★★★</div>
+            <p class="text-sm font-bold text-slate-700 leading-relaxed font-tajawal mb-5">
+              «كراسة التلوين كانت أحلى هدية ليونس، ساب الموبايل وقعد يلوّن نفسه وهو رائد فضاء ولاعب كورة. فكرة عبقرية وسعرها ممتاز جداً.»
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-amber-100/80">
+            <div class="w-10 h-10 rounded-full bg-freshGreen/15 text-freshGreen font-black flex items-center justify-center">ي</div>
+            <div>
+              <div class="text-sm font-black text-deepNavy">أم يونس</div>
+              <div class="text-xs font-bold text-slate-500">الجيزة • عمر الطفل 6 سنوات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="bg-softCream/60 rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-sunnyGold text-base mb-2.5 tracking-widest">★★★★★</div>
+            <p class="text-sm font-bold text-slate-700 leading-relaxed font-tajawal mb-5">
+              «مريم كانت بتغلبني في ترتيب ألعابها، لما جبتلها القصة التربوية باسمها بقت تقلّد نفسها في القصة وتلم الألعاب لوحدها وهي مبسوطة!»
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-amber-100/80">
+            <div class="w-10 h-10 rounded-full bg-warmAmber/20 text-warmAmber font-black flex items-center justify-center">م</div>
+            <div>
+              <div class="text-sm font-black text-deepNavy">أم مريم</div>
+              <div class="text-xs font-bold text-slate-500">المنصورة • عمر الطفلة 4 سنوات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="bg-softCream/60 rounded-3xl p-6 border border-amber-100 shadow-sm flex flex-col justify-between sm:col-span-2 lg:col-span-2">
+          <div>
+            <div class="text-sunnyGold text-base mb-2.5 tracking-widest">★★★★★</div>
+            <p class="text-sm font-bold text-slate-700 leading-relaxed font-tajawal mb-5">
+              «تعامل راقي جداً وسرعة في التجهيز والتوصيل، والأهم إني اطمنت تماماً على خصوصية صورة زين. الشخصية الكرتونية شبهه جداً وعجبت العيلة كلها — أكيد هنطلب قصص تانية قريب!»
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-amber-100/80">
+            <div class="w-10 h-10 rounded-full bg-royalBlue/15 text-royalBlue font-black flex items-center justify-center">ز</div>
+            <div>
+              <div class="text-sm font-black text-deepNavy">أم زين</div>
+              <div class="text-xs font-bold text-slate-500">بني سويف • عمر الطفل 7 سنوات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 6. PRIVACY & QUALITY TRUST BANNER ==================== -->
+      <div class="mt-10 bg-gradient-to-l from-deepNavy via-royalBlue to-deepNavy text-white rounded-3xl p-6 sm:p-7 shadow-lg border-2 border-sunnyGold/50">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-center md:text-right">
+          <div class="flex flex-col md:flex-row items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-white/10 text-2xl flex items-center justify-center flex-shrink-0">🔒</span>
+            <div>
+              <div class="font-black text-sunnyGold text-sm sm:text-base">خصوصية كاملة لصور الأطفال</div>
+              <div class="text-xs text-blue-100 font-semibold">صور الأطفال تُستخدم للتصميم فقط وتُحذف فور إتمام الطلب</div>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-white/10 text-2xl flex items-center justify-center flex-shrink-0">🎨</span>
+            <div>
+              <div class="font-black text-sunnyGold text-sm sm:text-base">جودة طباعة فاخرة</div>
+              <div class="text-xs text-blue-100 font-semibold">ألوان زاهية وورق متين يتحمل الاستخدام اليومي للأطفال</div>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row items-center gap-3">
+            <span class="w-12 h-12 rounded-2xl bg-white/10 text-2xl flex items-center justify-center flex-shrink-0">✅</span>
+            <div>
+              <div class="font-black text-sunnyGold text-sm sm:text-base">مراجعة دقيقة قبل الطباعة</div>
+              <div class="text-xs text-blue-100 font-semibold">نتأكد من كل تفصيلة في الاسم والرسومات قبل الطباعة</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FAQ ACCORDION ==================== -->
+  <section id="faq" class="py-14 sm:py-16 bg-softSky border-t border-slate-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-8">
-        <span class="inline-block bg-brandYellow/30 text-amber-900 font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3">
-          نموذج الطلب التفاعلي 📝
-        </span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-2">صمّم كتاب طفلك الآن</h2>
-        <p class="text-slate-600 font-semibold text-sm sm:text-base">املأ البيانات في 4 خطوات سهلة والنظام هيجهزلك ملف الطلب تلقائياً</p>
+        <span class="inline-block text-royalBlue font-extrabold text-sm bg-blue-50 px-4 py-1 rounded-full mb-2">كل اللي محتاج تعرفه</span>
+        <h2 class="text-2xl sm:text-3xl font-black text-deepNavy">الأسئلة الشائعة</h2>
       </div>
 
-      <!-- Progress Indicator -->
+      <div class="space-y-3">
+        <!-- FAQ 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-deepNavy">
+            <span>كيف أرسل صورة الطفل؟</span>
+            <span class="faq-icon text-royalBlue text-xl font-black transition-transform">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed font-tajawal">
+            مباشرة على الواتساب بعد تأكيد الطلب لضمان الخصوصية والسرعة! بمجرد ما تضغط على زر «تأكيد وإرسال الطلب عبر واتساب» في الأسفل، هتفتحلك المحادثة فيها كل تفاصيل طلبك جاهزة، وتبعت بعدها صورة طفلك في نفس المحادثة.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-deepNavy">
+            <span>ما هي مواصفات الصورة المناسبة؟</span>
+            <span class="faq-icon text-royalBlue text-xl font-black transition-transform">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed font-tajawal">
+            يفضل صورة واضحة ومضيئة لوجه الطفل وهو ينظر للأمام، بدون نظارة شمسية أو فلاتر، عشان الشخصية الكرتونية تطلع قريبة جداً من ملامحه الجميلة.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-deepNavy">
+            <span>ما هي مدة التجهيز والتوصيل؟</span>
+            <span class="faq-icon text-royalBlue text-xl font-black transition-transform">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed font-tajawal">
+            بنبدأ التصميم فور استلام الصورة على واتساب، وبيتم التصميم والطباعة والشحن خلال أيام قليلة لحد باب بيتك في أي محافظة، وبنتابع معاك خطوة بخطوة على واتساب.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-deepNavy">
+            <span>هل تناسب الكتب الأولاد والبنات؟</span>
+            <span class="faq-icon text-royalBlue text-xl font-black transition-transform">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed font-tajawal">
+            نعم بالتأكيد! كل القصص وكراسات التلوين بيتم تخصيصها بالكامل سواء لولد أو بنت، من حيث الشخصية الكرتونية والألوان وصياغة أحداث القصة.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-deepNavy">
+            <span>هل يوجد خصم عند طلب أكثر من كتاب؟</span>
+            <span class="faq-icon text-royalBlue text-xl font-black transition-transform">+</span>
+          </button>
+          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed font-tajawal">
+            طبعاً! لو حابب تطلب أكتر من قصة أو تجمع قصة مع كراسة تلوين، اكتب لنا في خانة الملاحظات أو في محادثة واتساب وهنقولك على عروض الباقات وتوفير الشحن.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. INTERACTIVE ORDER FORM SECTION (AT THE BOTTOM) ==================== -->
+  <section id="order-section" class="py-16 sm:py-24 bg-gradient-to-b from-blue-50/70 via-softCream/60 to-blue-50/50 border-t-2 border-sunnyGold/40">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <!-- Encouraging Header -->
+      <div class="text-center mb-8">
+        <span class="inline-block bg-sunnyGold/30 text-deepNavy font-black text-xs sm:text-sm px-4 py-1.5 rounded-full mb-3 border border-sunnyGold">
+          نموذج الطلب السريع 📝
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-deepNavy mb-2">جاهز تفاجئ بطلك الصغير؟ اطلب نسختك في دقيقة واحدة!</h2>
+        <p class="text-slate-600 font-bold text-sm sm:text-base font-tajawal">3 خطوات بسيطة جداً بدون أي تعقيد، والطلب بيتجهز تلقائياً للواتساب</p>
+      </div>
+
+      <!-- Progress Bar -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 mb-8">
         <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold text-slate-600 mb-2">
           <span>تقدّم تجهيز الطلب</span>
-          <span id="progress-text" class="text-brandBlue">0% مكتمل</span>
+          <span id="progress-text" class="text-royalBlue">0% مكتمل</span>
         </div>
         <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-l from-brandGreen via-brandBlue to-brandPurple rounded-full transition-all duration-500" style="width: 10%;"></div>
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-freshGreen via-royalBlue to-sunnyGold rounded-full transition-all duration-500" style="width: 10%;"></div>
         </div>
       </div>
 
       <form id="order-form" novalidate class="space-y-7">
 
-        <!-- ===== STEP 1: بيانات الطفل ===== -->
+        <!-- ===== STEP 1: بيانات البطل الصغير ===== -->
         <div id="step-1" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
           <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-            <span class="w-10 h-10 rounded-2xl bg-brandBlue text-white font-black text-lg flex items-center justify-center shadow-sm">1</span>
+            <span class="w-10 h-10 rounded-2xl bg-royalBlue text-white font-black text-lg flex items-center justify-center shadow-sm">1</span>
             <div>
-              <h3 class="text-lg sm:text-xl font-black text-slate-900">بيانات الطفل</h3>
-              <p class="text-xs sm:text-sm text-slate-500 font-semibold">عشان نخصص الاسم والسن والشخصية الكرتونية بدقة</p>
+              <h3 class="text-lg sm:text-xl font-black text-deepNavy">بيانات البطل الصغير</h3>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold">اكتب اسم طفلك واختار الفئة العمرية المناسبة</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
             <!-- Child Name -->
             <div>
-              <label for="child-name" class="block text-sm font-extrabold text-slate-800 mb-2">
-                اسم الطفل <span class="text-brandPink">*</span>
+              <label for="child-name" class="block text-sm font-extrabold text-deepNavy mb-2">
+                اسم الطفل <span class="text-playfulPink">*</span>
               </label>
               <input
                 type="text"
                 id="child-name"
-                placeholder="مثال: آدم، مكة، يوسف..."
+                placeholder="مثال: حمزة، فريدة، يونس..."
                 required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none font-bold text-slate-800 transition-colors"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-royalBlue focus:outline-none font-bold text-deepNavy transition-colors"
               />
               <p id="err-child-name" class="hidden text-xs font-bold text-rose-600 mt-1.5">من فضلك اكتب اسم الطفل.</p>
             </div>
 
-            <!-- Gender -->
+            <!-- Gender Toggle Cards -->
             <div>
-              <span class="block text-sm font-extrabold text-slate-800 mb-2">النوع</span>
+              <span class="block text-sm font-extrabold text-deepNavy mb-2">النوع</span>
               <div class="grid grid-cols-2 gap-3">
-                <button type="button" onclick="selectGender('ولد')" id="gender-boy" class="gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-brandBlue bg-blue-50 text-brandBlue font-extrabold transition-all">
+                <button type="button" onclick="selectGender('ولد')" id="gender-boy" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-royalBlue bg-blue-50 text-royalBlue font-extrabold transition-all">
                   <span class="text-xl">👦</span>
                   <span>ولد</span>
                 </button>
-                <button type="button" onclick="selectGender('بنت')" id="gender-girl" class="gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-pink-50 font-extrabold transition-all">
+                <button type="button" onclick="selectGender('بنت')" id="gender-girl" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-pink-50 font-extrabold transition-all">
                   <span class="text-xl">👧</span>
                   <span>بنت</span>
                 </button>
@@ -371,144 +604,135 @@
             </div>
           </div>
 
-          <!-- Age Group -->
-          <div class="mb-6">
-            <span class="block text-sm font-extrabold text-slate-800 mb-2.5">
-              الفئة العمرية للطفل <span class="text-brandPink">*</span>
+          <!-- Age Group Visual Radio Cards -->
+          <div>
+            <span class="block text-sm font-extrabold text-deepNavy mb-2.5">
+              الفئة العمرية للطفل <span class="text-playfulPink">*</span>
             </span>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="age-cards">
-              <button type="button" onclick="selectAge('3-4', 'من 3 إلى 4 سنوات')" data-age="3-4" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-center transition-all">
-                <span class="block text-lg font-black text-slate-900">3 - 4</span>
+              <button type="button" onclick="selectAge('3-4', 'من 3 إلى 4 سنوات')" data-age="3-4" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-center transition-all">
+                <span class="block text-lg font-black text-deepNavy">3 - 4</span>
                 <span class="block text-xs font-bold text-slate-500">سنوات</span>
               </button>
-              <button type="button" onclick="selectAge('5-6', 'من 5 إلى 6 سنوات')" data-age="5-6" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-center transition-all">
-                <span class="block text-lg font-black text-slate-900">5 - 6</span>
+              <button type="button" onclick="selectAge('5-6', 'من 5 إلى 6 سنوات')" data-age="5-6" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-center transition-all">
+                <span class="block text-lg font-black text-deepNavy">5 - 6</span>
                 <span class="block text-xs font-bold text-slate-500">سنوات</span>
               </button>
-              <button type="button" onclick="selectAge('7-8', 'من 7 إلى 8 سنوات')" data-age="7-8" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-center transition-all">
-                <span class="block text-lg font-black text-slate-900">7 - 8</span>
+              <button type="button" onclick="selectAge('7-8', 'من 7 إلى 8 سنوات')" data-age="7-8" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-center transition-all">
+                <span class="block text-lg font-black text-deepNavy">7 - 8</span>
                 <span class="block text-xs font-bold text-slate-500">سنوات</span>
               </button>
-              <button type="button" onclick="selectAge('9-10', 'من 9 إلى 10 سنوات')" data-age="9-10" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-center transition-all">
-                <span class="block text-lg font-black text-slate-900">9 - 10</span>
+              <button type="button" onclick="selectAge('9-10', 'من 9 إلى 10 سنوات')" data-age="9-10" class="age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-center transition-all">
+                <span class="block text-lg font-black text-deepNavy">9 - 10</span>
                 <span class="block text-xs font-bold text-slate-500">سنوات</span>
               </button>
             </div>
             <p id="err-age" class="hidden text-xs font-bold text-rose-600 mt-2">من فضلك اختار الفئة العمرية للطفل.</p>
           </div>
-
-          <!-- Child Photo Upload -->
-          <div>
-            <span class="block text-sm font-extrabold text-slate-800 mb-2">صورة واضحة للطفل</span>
-            <label for="child-photo" id="photo-dropzone" class="flex flex-col items-center justify-center border-2 border-dashed border-brandBlue/40 hover:border-brandBlue bg-blue-50/40 hover:bg-blue-50/80 rounded-2xl p-6 cursor-pointer transition-all text-center">
-              <div id="photo-placeholder" class="flex flex-col items-center">
-                <span class="text-4xl mb-2">📸</span>
-                <span class="font-extrabold text-brandBlue text-sm sm:text-base">اضغط هنا لاختيار صورة طفلك</span>
-                <span class="text-xs font-semibold text-slate-500 mt-1">اختر صورة واضحة لوجه الطفل بدون نظارة شمسية — ستُرفقها أيضاً في محادثة واتساب عند إرسال الطلب</span>
-              </div>
-              <div id="photo-preview-wrap" class="hidden flex-col items-center gap-3">
-                <img id="photo-preview-img" src="" alt="معاينة صورة الطفل" class="w-28 h-28 object-cover rounded-2xl border-4 border-white shadow-md" />
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-extrabold text-brandGreen bg-emerald-50 px-3 py-1 rounded-full">✔ تم اختيار الصورة بنجاح</span>
-                  <button type="button" onclick="removePhoto(event)" class="text-xs font-extrabold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-1 rounded-full">حذف / تغيير</button>
-                </div>
-              </div>
-              <input type="file" id="child-photo" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
-            </label>
-          </div>
         </div>
 
-        <!-- ===== STEP 2: اختيار النوع والموضوع ===== -->
+        <!-- ===== STEP 2: اختار المنتج والموضوع ===== -->
         <div id="step-2" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
           <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-            <span class="w-10 h-10 rounded-2xl bg-brandPurple text-white font-black text-lg flex items-center justify-center shadow-sm">2</span>
+            <span class="w-10 h-10 rounded-2xl bg-warmAmber text-white font-black text-lg flex items-center justify-center shadow-sm">2</span>
             <div>
-              <h3 class="text-lg sm:text-xl font-black text-slate-900">اختيار النوع والموضوع</h3>
-              <p class="text-xs sm:text-sm text-slate-500 font-semibold">اختار كراسة التلوين أو القصة المناسبة لعمر طفلك</p>
+              <h3 class="text-lg sm:text-xl font-black text-deepNavy">اختار المنتج والموضوع</h3>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold">الموضوعات بتتفلتر تلقائياً حسب الفئة العمرية المختارة</p>
             </div>
           </div>
 
-          <!-- 4 Product Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-            <!-- 1. Coloring -->
-            <button type="button" onclick="selectProduct('coloring')" data-product="coloring" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandPurple/60 transition-all flex items-start gap-3.5">
-              <span class="text-3xl bg-purple-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">🎨</span>
+          <!-- 4 Selectable Product Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <!-- 1. Coloring Book -->
+            <button type="button" onclick="selectProduct('coloring')" data-product="coloring" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-warmAmber/60 transition-all flex items-start gap-3.5">
+              <span class="text-3xl bg-amber-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">🎨</span>
               <div class="flex-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-black text-slate-900 text-base">كراسة تلوين باسم وصورة الطفل</span>
-                  <span class="font-black text-brandPurple text-sm whitespace-nowrap">99 ج.م</span>
+                  <span class="font-black text-deepNavy text-base">كراسة تلوين مخصصة</span>
+                  <span class="font-black text-warmAmber text-sm whitespace-nowrap">99 ج.م</span>
                 </div>
-                <span class="block text-xs font-bold text-slate-500 mt-1">15 صفحة • غلاف ملوّن + صفحات تلوين</span>
+                <span class="block text-xs font-bold text-slate-500 mt-1">15 صفحة • غلاف ملون + صفحات تلوين</span>
               </div>
             </button>
 
             <!-- 2. Fun Story -->
-            <button type="button" onclick="selectProduct('fun')" data-product="fun" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 transition-all flex items-start gap-3.5">
+            <button type="button" onclick="selectProduct('fun')" data-product="fun" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 transition-all flex items-start gap-3.5">
               <span class="text-3xl bg-blue-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">🚀</span>
               <div class="flex-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-black text-slate-900 text-base">قصة مسلية ومغامرات</span>
-                  <span class="font-black text-brandBlue text-sm whitespace-nowrap">150 ج.م</span>
+                  <span class="font-black text-deepNavy text-base">قصة مسلية ومغامرات</span>
+                  <span class="font-black text-royalBlue text-sm whitespace-nowrap">150 ج.م</span>
                 </div>
                 <span class="block text-xs font-bold text-slate-500 mt-1">20 صفحة • طفلك هو بطل القصة</span>
               </div>
             </button>
 
             <!-- 3. Educational Story -->
-            <button type="button" onclick="selectProduct('edu')" data-product="edu" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandPink/60 transition-all flex items-start gap-3.5">
+            <button type="button" onclick="selectProduct('edu')" data-product="edu" class="product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-playfulPink/60 transition-all flex items-start gap-3.5">
               <span class="text-3xl bg-pink-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">💖</span>
               <div class="flex-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-black text-slate-900 text-base">قصة تربوية</span>
-                  <span class="font-black text-brandPink text-sm whitespace-nowrap">150 ج.م</span>
+                  <span class="font-black text-deepNavy text-base">قصة تربوية وتعديل سلوك</span>
+                  <span class="font-black text-playfulPink text-sm whitespace-nowrap">150 ج.م</span>
                 </div>
-                <span class="block text-xs font-bold text-slate-500 mt-1">20 صفحة • تعديل سلوك أو إضافة عادة إيجابية</span>
+                <span class="block text-xs font-bold text-slate-500 mt-1">20 صفحة • غرس عادات إيجابية</span>
               </div>
             </button>
 
-            <!-- 4. Islamic Stories (Coming Soon - Non-selectable) -->
+            <!-- 4. Islamic Stories (Coming Soon) -->
             <div class="relative text-right p-4 sm:p-5 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/80 opacity-80 cursor-not-allowed flex items-start gap-3.5">
-              <span class="absolute top-3 left-3 bg-brandGreen text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">قريباً</span>
+              <span class="absolute top-3 left-3 bg-freshGreen text-white text-[11px] font-black px-2.5 py-0.5 rounded-full">قريباً</span>
               <span class="text-3xl bg-emerald-50 w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">🌙</span>
               <div class="flex-1">
                 <span class="block font-black text-slate-700 text-base">قصص إسلامية</span>
-                <span class="block text-xs font-bold text-slate-500 mt-1">بطريقة تمزج بين التشويق والخيال والعبرة</span>
+                <span class="block text-xs font-bold text-slate-500 mt-1">غير متاح حالياً — قريباً بإذن الله</span>
               </div>
             </div>
           </div>
           <p id="err-product" class="hidden text-xs font-bold text-rose-600 mb-3">من فضلك اختار نوع المنتج (كراسة تلوين أو قصة).</p>
 
-          <!-- Dynamic Area: Coloring Book Details -->
-          <div id="coloring-details" class="hidden mt-5 bg-purple-50/70 border border-purple-200 rounded-2xl p-5">
-            <h4 class="font-black text-purple-900 text-base mb-2">🎨 تفاصيل كراسة التلوين المخصصة (15 صفحة — 99 ج.م)</h4>
-            <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-              كراسة تلوين مطبوعة بتصميم خاص يظهر فيه طفلك بشخصيته الكرتونية المستوحاة من صورته الحقيقية على الغلاف وفي كل صفحات التلوين الداخلية: غلاف ملوّن وجذاب باسم الطفل، 15 صفحة تلوين متنوعة برسومات واضحة ومناسبة لسنه، تنمية للخيال والتركيز وبديل ممتع للشاشات.
+          <!-- Dynamic Area A: Coloring Book Details -->
+          <div id="coloring-details" class="hidden mt-5 bg-softCream border border-amber-200 rounded-2xl p-5">
+            <h4 class="font-black text-deepNavy text-base mb-2">🎨 تفاصيل كراسة التلوين المخصصة (15 صفحة — 99 ج.م)</h4>
+            <p class="text-sm font-semibold text-slate-700 leading-relaxed font-tajawal mb-4">
+              كراسة تلوين مطبوعة بتصميم خاص يظهر فيه طفلك بشخصيته الكرتونية المستوحاة من صورته الحقيقية على الغلاف وفي كل صفحات التلوين الداخلية: غلاف ملون وجذاب باسم الطفل، و15 صفحة تلوين متنوعة مناسبة لسنه تنمّي الخيال والتركيز وتبعده عن الشاشات.
             </p>
-            <label for="child-hobbies" class="block text-sm font-extrabold text-slate-800 mb-1.5">
+            <label for="child-hobbies" class="block text-sm font-extrabold text-deepNavy mb-1.5">
               هوايات أو اهتمامات يحبها طفلك (اختياري)
             </label>
             <input
               type="text"
               id="child-hobbies"
               placeholder="مثل: كرة القدم، الأميرات، الديناصورات، الفضاء، الطب..."
-              class="w-full px-4 py-3 rounded-xl border-2 border-purple-200 focus:border-brandPurple focus:outline-none bg-white font-bold text-sm text-slate-800"
+              class="w-full px-4 py-3 rounded-xl border-2 border-amber-200 focus:border-warmAmber focus:outline-none bg-white font-bold text-sm text-deepNavy"
             />
           </div>
 
-          <!-- Dynamic Area: Story Topics (Age-Filtered) -->
+          <!-- Dynamic Area B: Age-Filtered Story Topics -->
           <div id="topics-container" class="hidden mt-5">
             <!-- Prompt if age not selected yet -->
             <div id="age-required-notice" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 text-sm font-bold flex items-center justify-between gap-3">
               <span>⚠️ من فضلك اختار <strong>الفئة العمرية للطفل</strong> في الخطوة الأولى عشان تظهرلك الموضوعات المناسبة لسنه.</span>
-              <a href="#step-1" class="bg-brandYellow text-slate-900 px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap">اختار السن</a>
+              <a href="#step-1" class="bg-sunnyGold text-deepNavy px-3.5 py-1.5 rounded-xl text-xs font-black whitespace-nowrap">اختار السن</a>
             </div>
 
-            <!-- Topics List -->
+            <!-- Topics List with Quick Search -->
             <div id="topics-list-wrap" class="hidden">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <h4 id="topics-heading" class="font-black text-slate-900 text-base">اختار موضوع القصة:</h4>
-                <span id="topics-count-badge" class="text-xs font-extrabold bg-blue-50 text-brandBlue px-3 py-1 rounded-full"></span>
+                <h4 id="topics-heading" class="font-black text-deepNavy text-base">اختار موضوع القصة:</h4>
+                <span id="topics-count-badge" class="text-xs font-extrabold bg-blue-50 text-royalBlue px-3 py-1 rounded-full"></span>
               </div>
+
+              <!-- Quick Search Filter -->
+              <div class="relative mb-3">
+                <input
+                  type="text"
+                  id="topic-search"
+                  placeholder="🔍 ابحث بسرعة في موضوعات هذا السن..."
+                  class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-royalBlue focus:outline-none text-sm font-bold text-deepNavy bg-slate-50/70"
+                />
+              </div>
+
               <div id="topics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto topics-scroll p-1">
                 <!-- Populated dynamically by JS -->
               </div>
@@ -517,12 +741,12 @@
           </div>
         </div>
 
-        <!-- ===== STEP 3: بيانات التوصيل ===== -->
+        <!-- ===== STEP 3: بيانات التوصيل وتأكيد الطلب ===== -->
         <div id="step-3" class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-200/80">
           <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
-            <span class="w-10 h-10 rounded-2xl bg-brandPink text-white font-black text-lg flex items-center justify-center shadow-sm">3</span>
+            <span class="w-10 h-10 rounded-2xl bg-playfulPink text-white font-black text-lg flex items-center justify-center shadow-sm">3</span>
             <div>
-              <h3 class="text-lg sm:text-xl font-black text-slate-900">بيانات التوصيل</h3>
+              <h3 class="text-lg sm:text-xl font-black text-deepNavy">بيانات التوصيل وتأكيد الطلب</h3>
               <p class="text-xs sm:text-sm text-slate-500 font-semibold">عشان نتواصل معاك ونوصل الكتاب لحد باب البيت</p>
             </div>
           </div>
@@ -530,8 +754,8 @@
           <div class="space-y-4">
             <!-- Phone -->
             <div>
-              <label for="customer-phone" class="block text-sm font-extrabold text-slate-800 mb-2">
-                رقم التليفون / واتساب <span class="text-brandPink">*</span>
+              <label for="customer-phone" class="block text-sm font-extrabold text-deepNavy mb-2">
+                رقم التليفون / الواتساب <span class="text-playfulPink">*</span>
               </label>
               <input
                 type="tel"
@@ -539,98 +763,100 @@
                 dir="ltr"
                 placeholder="01XXXXXXXXX"
                 required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none font-bold text-slate-800 text-right"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-royalBlue focus:outline-none font-bold text-deepNavy text-right"
               />
-              <p id="err-phone" class="hidden text-xs font-bold text-rose-600 mt-1.5">من فضلك اكتب رقم تليفون صحيح (11 رقم).</p>
+              <p class="text-[11px] font-bold text-slate-400 mt-1">أدخل رقم موبايل مصري صحيح مكوّن من 11 رقم (يبدأ بـ 01)</p>
+              <p id="err-phone" class="hidden text-xs font-bold text-rose-600 mt-1">من فضلك اكتب رقم تليفون مصري صحيح (11 رقم).</p>
             </div>
 
             <!-- Address -->
             <div>
-              <label for="customer-address" class="block text-sm font-extrabold text-slate-800 mb-2">
-                عنوان التوصيل بالتفصيل <span class="text-brandPink">*</span>
+              <label for="customer-address" class="block text-sm font-extrabold text-deepNavy mb-2">
+                عنوان التوصيل بالتفصيل <span class="text-playfulPink">*</span>
               </label>
               <textarea
                 id="customer-address"
                 rows="3"
-                placeholder="المحافظة، المنطقة، الشارع، رقم العمارة والشقة، وعلامة مميزة..."
+                placeholder="المحافظة / المدينة / الشارع / رقم العمارة والشقة / علامة مميزة..."
                 required
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none font-bold text-slate-800"
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-royalBlue focus:outline-none font-bold text-deepNavy"
               ></textarea>
               <p id="err-address" class="hidden text-xs font-bold text-rose-600 mt-1.5">من فضلك اكتب عنوان التوصيل بالتفصيل.</p>
             </div>
 
             <!-- Notes -->
             <div>
-              <label for="customer-notes" class="block text-sm font-extrabold text-slate-800 mb-2">
+              <label for="customer-notes" class="block text-sm font-extrabold text-deepNavy mb-2">
                 ملاحظات إضافية (اختياري)
               </label>
               <input
                 type="text"
                 id="customer-notes"
-                placeholder="مثال: موعد مناسب للتوصيل، أو رسالة إهداء على الغلاف..."
-                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-brandBlue focus:outline-none font-bold text-slate-800"
+                placeholder="مثال: رسالة إهداء على الغلاف، أو طلب أكتر من كتاب..."
+                class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-200 focus:border-royalBlue focus:outline-none font-bold text-deepNavy"
               />
             </div>
           </div>
         </div>
 
-        <!-- ===== STEP 4: ملف مواصفات الطلب التلقائي والإرسال ===== -->
-        <div id="step-4" class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-brandYellow/50">
+        <!-- ===== LIVE ORDER SUMMARY & AUTO-GENERATED ORDER CARD ===== -->
+        <div id="order-summary-card" class="bg-gradient-to-br from-deepNavy via-royalBlue to-deepNavy text-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-sunnyGold/60">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/15">
             <div class="flex items-center gap-3">
-              <span class="w-10 h-10 rounded-2xl bg-brandYellow text-slate-900 font-black text-lg flex items-center justify-center shadow-sm">4</span>
+              <span class="w-10 h-10 rounded-2xl bg-sunnyGold text-deepNavy font-black text-xl flex items-center justify-center shadow-sm">🧾</span>
               <div>
-                <h3 class="text-lg sm:text-xl font-black text-white">ملف مواصفات الطلب</h3>
-                <p class="text-xs sm:text-sm text-blue-200 font-semibold">يتم تحديثه تلقائياً مع كل اختيار</p>
+                <h3 class="text-lg sm:text-xl font-black text-white">ملخص طلبك التلقائي</h3>
+                <p class="text-xs sm:text-sm text-blue-200 font-semibold">يتحدث تلقائياً مع كل اختيار</p>
               </div>
             </div>
-            <div class="bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-brandYellow">
-              كود الطلب: <span id="summary-order-code" dir="ltr">HK-0000</span>
+            <div class="bg-white/10 border border-white/20 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black text-sunnyGold">
+              كود الطلب: <span id="summary-order-code" dir="ltr">ABH-0000</span>
             </div>
           </div>
 
-          <!-- Live Specification Grid -->
+          <!-- Receipt Details Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm mb-6 bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10">
             <div>
-              <span class="text-blue-300 text-xs block">اسم الطفل والنوع:</span>
+              <span class="text-blue-200 text-xs block">اسم البطل والنوع:</span>
               <span id="sum-child" class="font-extrabold text-white">لم يُحدد بعد</span>
             </div>
             <div>
-              <span class="text-blue-300 text-xs block">الفئة العمرية:</span>
+              <span class="text-blue-200 text-xs block">الفئة العمرية:</span>
               <span id="sum-age" class="font-extrabold text-white">لم تُحدد بعد</span>
             </div>
             <div>
-              <span class="text-blue-300 text-xs block">المنتج المختار:</span>
-              <span id="sum-product" class="font-extrabold text-brandYellow">لم يُحدد بعد</span>
+              <span class="text-blue-200 text-xs block">المنتج وعدد الصفحات:</span>
+              <span id="sum-product" class="font-extrabold text-sunnyGold">لم يُحدد بعد</span>
             </div>
             <div>
-              <span class="text-blue-300 text-xs block">الموضوع / الهوايات:</span>
+              <span class="text-blue-200 text-xs block">الموضوع / الهوايات:</span>
               <span id="sum-topic" class="font-extrabold text-white">—</span>
             </div>
             <div>
-              <span class="text-blue-300 text-xs block">صورة الطفل:</span>
-              <span id="sum-photo" class="font-extrabold text-amber-300">سيتم إرفاقها في واتساب 📸</span>
-            </div>
-            <div>
-              <span class="text-blue-300 text-xs block">رقم التليفون:</span>
+              <span class="text-blue-200 text-xs block">رقم التليفون:</span>
               <span id="sum-phone" class="font-extrabold text-white" dir="ltr">—</span>
             </div>
-            <div class="sm:col-span-2">
-              <span class="text-blue-300 text-xs block">عنوان التوصيل:</span>
+            <div>
+              <span class="text-blue-200 text-xs block">عنوان التوصيل:</span>
               <span id="sum-address" class="font-extrabold text-white">—</span>
             </div>
           </div>
 
-          <!-- Total & WhatsApp CTA -->
-          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <!-- Prominent Friendly WhatsApp Photo Reminder -->
+          <div class="bg-amber-400/15 border-2 border-sunnyGold/70 rounded-2xl p-4 mb-6 text-xs sm:text-sm font-bold text-amber-100 leading-relaxed">
+            📸 <strong class="text-sunnyGold font-black">خطوة أخيرة على الواتساب:</strong> بمجرد الضغط على زر إرسال الطلب، هتفتحلك محادثة الواتساب وفيها كل تفاصيل طلبك جاهزة — كل اللي عليك تبعت الرسالة وترفق بعدها <strong class="text-white underline decoration-sunnyGold">صورة واضحة لوجه طفلك</strong> في نفس المحادثة عشان نبدأ التصميم فوراً!
+          </div>
+
+          <!-- Price & Big Green WhatsApp CTA -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
             <div class="text-center sm:text-right">
               <span class="block text-xs text-blue-200 font-bold">سعر المنتج (قبل مصاريف الشحن)</span>
-              <span id="sum-price" class="text-3xl font-black text-brandYellow">0 ج.م</span>
+              <span id="sum-price" class="text-3xl font-black text-sunnyGold">0 ج.م</span>
             </div>
 
             <button
               type="submit"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-brandGreen hover:bg-emerald-600 text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-emerald-500/30 transition-all active:scale-95"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-freshGreen hover:bg-emerald-600 text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-lg hover:shadow-emerald-500/30 transition-all active:scale-95"
             >
               <span>تأكيد وإرسال الطلب عبر واتساب</span>
               <span class="text-xl">💬</span>
@@ -641,162 +867,57 @@
     </div>
   </section>
 
-  <!-- ==================== TESTIMONIALS & GUARANTEE ==================== -->
-  <section id="reviews" class="py-14 sm:py-20 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="inline-block text-brandPink font-extrabold text-sm bg-pink-50 px-4 py-1 rounded-full mb-3">آراء الأمهات ❤️</span>
-        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mb-2">فرحة أطفالنا هي أكبر نجاح لينا</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-        <!-- Review 1 -->
-        <div class="bg-brandCream rounded-3xl p-5 border border-amber-100 shadow-sm">
-          <div class="text-brandYellow text-sm mb-2">★★★★★</div>
-          <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-            «مالك طار من الفرحة لما شاف نفسه بطل قصة الديناصورات! كل يوم قبل النوم يطلب نقرأها، والطباعة والألوان تحفة بجد.»
-          </p>
-          <div class="text-xs font-black text-slate-900">أم مالك</div>
-          <div class="text-[11px] font-bold text-slate-500">عمر الطفل: 5 سنوات</div>
-        </div>
-
-        <!-- Review 2 -->
-        <div class="bg-brandCream rounded-3xl p-5 border border-amber-100 shadow-sm">
-          <div class="text-brandYellow text-sm mb-2">★★★★★</div>
-          <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-            «طلبت للارا قصة ترتيب الألعاب، وفعلاً فرقت معاها جداً وبقت تقلّد نفسها في القصة وتلم ألعابها لوحدها. فكرة عبقرية!»
-          </p>
-          <div class="text-xs font-black text-slate-900">أم لارا</div>
-          <div class="text-[11px] font-bold text-slate-500">عمر الطفلة: 4 سنوات</div>
-        </div>
-
-        <!-- Review 3 -->
-        <div class="bg-brandCream rounded-3xl p-5 border border-amber-100 shadow-sm">
-          <div class="text-brandYellow text-sm mb-2">★★★★★</div>
-          <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-            «كراسة التلوين كانت أحلى هدية ليوسف، ساب الموبايل وقعد يلوّن نفسه وهو رائد فضاء ولاعب كورة. الورق خامته ممتازة.»
-          </p>
-          <div class="text-xs font-black text-slate-900">أم يوسف</div>
-          <div class="text-[11px] font-bold text-slate-500">عمر الطفل: 7 سنوات</div>
-        </div>
-
-        <!-- Review 4 -->
-        <div class="bg-brandCream rounded-3xl p-5 border border-amber-100 shadow-sm">
-          <div class="text-brandYellow text-sm mb-2">★★★★★</div>
-          <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
-            «تعامل راقي جداً ومتابعة على واتساب خطوة بخطوة، والقصة التربوية عن الثقة بالنفس عجبت فريدة جداً وبتحكيها لصاحباتها.»
-          </p>
-          <div class="text-xs font-black text-slate-900">أم فريدة</div>
-          <div class="text-[11px] font-bold text-slate-500">عمر الطفلة: 8 سنوات</div>
-        </div>
-      </div>
-
-      <!-- Privacy & Quality Guarantee Strip -->
-      <div class="bg-gradient-to-l from-blue-50 via-purple-50 to-pink-50 border border-blue-100 rounded-3xl p-5 sm:p-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-center text-xs sm:text-sm font-extrabold text-slate-800">
-        <span>🔒 خصوصية كاملة لصورة طفلك (تُستخدم للتصميم فقط وتُحذف بعد الطباعة)</span>
-        <span>🎨 ألوان طباعة زاهية وورق متين</span>
-        <span>💬 متابعة خطوة بخطوة على واتساب</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FAQ ACCORDION ==================== -->
-  <section id="faq" class="py-14 sm:py-16 bg-brandCream border-t border-amber-100">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900">الأسئلة الشائعة</h2>
-      </div>
-
-      <div class="space-y-3">
-        <!-- FAQ 1 -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-slate-900">
-            <span>هل صورة طفلي في أمان؟</span>
-            <span class="faq-icon text-brandBlue text-xl transition-transform">+</span>
-          </button>
-          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed">
-            أكيد طبعاً، خصوصية أطفالكم أولوية قصوى عندنا. صورة طفلك تُستخدم فقط لتحويلها لشخصية كرتونية داخل كتابه المطبوع، وتُحذف تماماً بعد الانتهاء من الطباعة ولا تُنشر في أي مكان.
-          </div>
-        </div>
-
-        <!-- FAQ 2 -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-slate-900">
-            <span>القصة مناسبة للبنات والأولاد؟</span>
-            <span class="faq-icon text-brandBlue text-xl transition-transform">+</span>
-          </button>
-          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed">
-            نعم، كل القصص وكراسات التلوين بيتم تخصيصها بالكامل سواء لولد أو بنت، من حيث الشخصية الكرتونية والألوان وصياغة أحداث القصة.
-          </div>
-        </div>
-
-        <!-- FAQ 3 -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-slate-900">
-            <span>إزاي بيتم استلام الطلب والتوصيل؟</span>
-            <span class="faq-icon text-brandBlue text-xl transition-transform">+</span>
-          </button>
-          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed">
-            بمجرد إرسال الطلب وصورة طفلك على واتساب، بنتواصل معاك لتأكيد كل التفاصيل وموعد التسليم، وبعد التصميم والطباعة بنشحن الكتاب لحد باب بيتك في أي محافظة.
-          </div>
-        </div>
-
-        <!-- FAQ 4 -->
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between p-5 text-right font-extrabold text-slate-900">
-            <span>ممكن أختار أكتر من كتاب؟</span>
-            <span class="faq-icon text-brandBlue text-xl transition-transform">+</span>
-          </button>
-          <div class="faq-body hidden px-5 pb-5 text-sm font-semibold text-slate-600 leading-relaxed">
-            بكل تأكيد! تقدر تبعت أول طلب من الصفحة وتكتبلنا في الملاحظات أو في محادثة واتساب لو حابب تضيف كتاب تاني أو كراسة تلوين معاه في نفس الشحنة.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-slate-900 text-slate-300 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-deepNavy text-slate-300 py-10 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-right">
       <div>
-        <div class="text-xl font-black text-brandYellow mb-1">أنا بطل الحكاية</div>
-        <div class="text-xs font-semibold text-slate-400">قصص مميزة .. تلوين ممتع .. وقيم أجمل</div>
+        <div class="text-xl font-black text-sunnyGold mb-1">أنا بطل الحكاية</div>
+        <div class="text-xs font-bold text-blue-200 mb-1">قصص مميزة.. تلوين ممتع.. وقيم أجمل</div>
+        <div class="text-xs text-slate-400 font-semibold">© 2026 أنا بطل الحكاية — جميع الحقوق محفوظة</div>
       </div>
       <div class="flex items-center gap-3">
-        <a href="https://wa.me/201113588566" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brandGreen hover:bg-emerald-600 text-white font-extrabold text-sm px-5 py-2.5 rounded-full transition-colors">
-          <span>تواصل معنا على واتساب</span>
+        <a href="https://wa.me/201113588566" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-freshGreen hover:bg-emerald-600 text-white font-extrabold text-sm px-5 py-3 rounded-full shadow-md transition-colors">
+          <span>تواصل واتساب</span>
           <span dir="ltr">01113588566</span>
         </a>
       </div>
     </div>
   </footer>
 
+  <!-- ==================== MOBILE STICKY BOTTOM CTA BAR ==================== -->
+  <div id="mobile-sticky-bar" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-amber-200 px-4 py-2.5 shadow-lg transition-transform duration-300">
+    <a href="#order-section" class="w-full flex items-center justify-center gap-2 bg-gradient-to-l from-royalBlue to-deepNavy text-white font-black text-sm py-3 rounded-xl shadow-md">
+      <span>صمّم كتاب طفلك الآن (تبدأ من 99 ج.م)</span>
+      <span>✨</span>
+    </a>
+  </div>
+
   <!-- ==================== CONFIRMATION MODAL ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-brandYellow relative max-h-[92vh] overflow-y-auto">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-deepNavy/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border-2 border-sunnyGold relative max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-black flex items-center justify-center">✕</button>
 
       <div class="text-center mb-4">
         <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-3xl flex items-center justify-center mb-2">🎉</div>
-        <h3 class="text-xl font-black text-slate-900">ملف الطلب جاهز للإرسال!</h3>
-        <p class="text-xs font-extrabold text-brandBlue mt-1">كود الطلب: <span id="modal-order-code" dir="ltr"></span></p>
+        <h3 class="text-xl font-black text-deepNavy">تم تجهيز طلبك بنجاح!</h3>
+        <p class="text-xs font-extrabold text-royalBlue mt-1">كود الطلب: <span id="modal-order-code" dir="ltr"></span></p>
       </div>
 
-      <!-- Important Photo Reminder -->
-      <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-4 text-sm font-extrabold text-amber-900 leading-relaxed">
-        خطوة أخيرة مهمة 📸: بعد فتح واتساب وإرسال رسالة الطلب، أرفق صورة طفلك في نفس المحادثة لنبدأ التصميم فوراً!
+      <!-- Reminder to attach photo -->
+      <div class="bg-amber-50 border-2 border-sunnyGold rounded-2xl p-4 mb-4 text-sm font-extrabold text-amber-950 leading-relaxed">
+        📸 لا تنسَ: بعد إرسال رسالة الطلب في واتساب، أرفق <strong>صورة واضحة لوجه طفلك</strong> في نفس المحادثة لنبدأ التصميم فوراً!
       </div>
 
-      <!-- Formatted Summary Preview -->
+      <!-- Formatted Message Preview -->
       <pre id="modal-order-text" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm font-cairo font-bold text-slate-700 whitespace-pre-wrap leading-relaxed mb-5 max-h-52 overflow-y-auto"></pre>
 
       <!-- Action Buttons -->
       <div class="flex flex-col gap-2.5">
-        <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-brandGreen hover:bg-emerald-600 text-white font-black text-base py-3.5 rounded-2xl shadow-md transition-all">
-          <span>فتح واتساب وإرسال الطلب الآن</span>
+        <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-freshGreen hover:bg-emerald-600 text-white font-black text-base py-3.5 rounded-2xl shadow-md transition-all">
+          <span>فتح واتساب مرة أخرى</span>
           <span>💬</span>
         </a>
-        <button type="button" onclick="copyOrderDetails()" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm py-3 rounded-2xl transition-colors">
+        <button type="button" onclick="copyOrderDetails()" class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-deepNavy font-extrabold text-sm py-3 rounded-2xl transition-colors">
           <span>نسخ تفاصيل الطلب</span>
           <span>📋</span>
         </button>
@@ -805,14 +926,14 @@
   </div>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-sm font-extrabold px-5 py-3 rounded-full shadow-xl">
-    تم نسخ تفاصيل الطلب بنجاح ✔
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-deepNavy text-white text-sm font-extrabold px-5 py-3 rounded-full shadow-xl border border-sunnyGold/50 whitespace-nowrap">
+    تم بنجاح ✔
   </div>
 
   <!-- ==================== APPLICATION LOGIC ==================== -->
   <script>
     // =========================================================================
-    // 1. COMPLETE TOPICS DATABASE (100 EXACT TOPICS ACROSS 4 AGE GROUPS)
+    // 1. EXACT 100 TOPICS DATABASE (40 ADVENTURE + 60 EDUCATIONAL)
     // =========================================================================
     const TOPICS_DATA = {
       fun: {
@@ -938,9 +1059,9 @@
     };
 
     const PRODUCT_META = {
-      coloring: { name: 'كراسة تلوين باسم وصورة الطفل', pages: '15 صفحة', price: 99 },
-      fun:      { name: 'قصة مسلية ومغامرات',           pages: '20 صفحة', price: 150 },
-      edu:      { name: 'قصة تربوية وتعديل سلوك',       pages: '20 صفحة', price: 150 }
+      coloring: { name: 'كراسة تلوين مخصصة',       pages: '15 صفحة', price: 99 },
+      fun:      { name: 'قصة مسلية ومغامرات',       pages: '20 صفحة', price: 150 },
+      edu:      { name: 'قصة تربوية وتعديل سلوك',   pages: '20 صفحة', price: 150 }
     };
 
     const WHATSAPP_NUMBER = '201113588566';
@@ -949,12 +1070,11 @@
     // 2. APPLICATION STATE
     // =========================================================================
     const state = {
-      orderCode: 'HK-' + Math.floor(1000 + Math.random() * 9000),
+      orderCode: 'ABH-' + Math.floor(1000 + Math.random() * 9000),
       childName: '',
       gender: 'ولد',
       ageKey: '',
       ageLabel: '',
-      hasPhoto: false,
       productKey: '',
       topic: '',
       hobbies: '',
@@ -964,18 +1084,18 @@
     };
 
     // =========================================================================
-    // 3. ORDER FORM HANDLERS
+    // 3. FORM INTERACTION HANDLERS
     // =========================================================================
     function selectGender(gender) {
       state.gender = gender;
       const boyBtn = document.getElementById('gender-boy');
       const girlBtn = document.getElementById('gender-girl');
       if (gender === 'ولد') {
-        boyBtn.className = 'gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-brandBlue bg-blue-50 text-brandBlue font-extrabold transition-all';
-        girlBtn.className = 'gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-pink-50 font-extrabold transition-all';
+        boyBtn.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-royalBlue bg-blue-50 text-royalBlue font-extrabold transition-all';
+        girlBtn.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-pink-50 font-extrabold transition-all';
       } else {
-        girlBtn.className = 'gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-brandPink bg-pink-50 text-brandPink font-extrabold transition-all';
-        boyBtn.className = 'gender-btn flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-blue-50 font-extrabold transition-all';
+        girlBtn.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-playfulPink bg-pink-50 text-playfulPink font-extrabold transition-all';
+        boyBtn.className = 'flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border-2 border-slate-200 bg-white text-slate-700 hover:bg-blue-50 font-extrabold transition-all';
       }
       updateOrderSummary();
     }
@@ -983,14 +1103,15 @@
     function selectAge(ageKey, ageLabel) {
       state.ageKey = ageKey;
       state.ageLabel = ageLabel;
-      state.topic = ''; // Reset topic when age changes
+      state.topic = '';
       document.getElementById('err-age').classList.add('hidden');
+      document.getElementById('topic-search').value = '';
 
       document.querySelectorAll('.age-card').forEach(btn => {
         if (btn.dataset.age === ageKey) {
-          btn.className = 'age-card p-3.5 rounded-2xl border-2 border-brandBlue bg-blue-50 ring-2 ring-brandBlue/20 text-center transition-all';
+          btn.className = 'age-card p-3.5 rounded-2xl border-2 border-royalBlue bg-blue-50 ring-2 ring-royalBlue/20 text-center transition-all';
         } else {
-          btn.className = 'age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-center transition-all';
+          btn.className = 'age-card p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-center transition-all';
         }
       });
 
@@ -1000,47 +1121,22 @@
       updateOrderSummary();
     }
 
-    function handlePhotoUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById('photo-preview-img').src = e.target.result;
-        document.getElementById('photo-placeholder').classList.add('hidden');
-        document.getElementById('photo-preview-wrap').classList.remove('hidden');
-        document.getElementById('photo-preview-wrap').classList.add('flex');
-        state.hasPhoto = true;
-        updateOrderSummary();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function removePhoto(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      document.getElementById('child-photo').value = '';
-      document.getElementById('photo-preview-img').src = '';
-      document.getElementById('photo-preview-wrap').classList.add('hidden');
-      document.getElementById('photo-preview-wrap').classList.remove('flex');
-      document.getElementById('photo-placeholder').classList.remove('hidden');
-      state.hasPhoto = false;
-      updateOrderSummary();
-    }
-
     function quickSelectProduct(productKey) {
       selectProduct(productKey);
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
     }
 
     function selectProduct(productKey) {
       state.productKey = productKey;
       state.topic = '';
       document.getElementById('err-product').classList.add('hidden');
+      document.getElementById('topic-search').value = '';
 
       document.querySelectorAll('.product-card').forEach(btn => {
         if (btn.dataset.product === productKey) {
-          btn.className = 'product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-brandBlue bg-blue-50/70 ring-2 ring-brandBlue/20 transition-all flex items-start gap-3.5';
+          btn.className = 'product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-royalBlue bg-blue-50/70 ring-2 ring-royalBlue/20 transition-all flex items-start gap-3.5';
         } else {
-          btn.className = 'product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-brandBlue/50 transition-all flex items-start gap-3.5';
+          btn.className = 'product-card text-right p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-royalBlue/50 transition-all flex items-start gap-3.5';
         }
       });
 
@@ -1058,7 +1154,7 @@
       updateOrderSummary();
     }
 
-    function renderTopics() {
+    function renderTopics(filterQuery = '') {
       const notice = document.getElementById('age-required-notice');
       const wrap = document.getElementById('topics-list-wrap');
       const grid = document.getElementById('topics-grid');
@@ -1074,36 +1170,45 @@
       notice.classList.add('hidden');
       wrap.classList.remove('hidden');
 
-      const topics = TOPICS_DATA[state.productKey][state.ageKey] || [];
+      const allTopics = TOPICS_DATA[state.productKey][state.ageKey] || [];
+      const q = filterQuery.trim();
+      const filtered = q ? allTopics.filter(t => t.includes(q)) : allTopics;
+
       heading.textContent = state.productKey === 'fun'
         ? `اختار موضوع القصة المسلية (${state.ageLabel}):`
         : `اختار موضوع القصة التربوية (${state.ageLabel}):`;
-      badge.textContent = `${topics.length} موضوع مناسب لسنه`;
+      badge.textContent = `${filtered.length} موضوع مناسب لسنه`;
 
       grid.innerHTML = '';
-      topics.forEach((topicTitle, idx) => {
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="sm:col-span-2 text-center py-6 text-sm font-bold text-slate-500">لا توجد نتائج مطابقة للبحث.. جرّب كلمة أخرى</div>';
+        return;
+      }
+
+      filtered.forEach((topicTitle, idx) => {
+        const isSelected = state.topic === topicTitle;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'topic-item text-right p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-sm font-bold text-slate-800 transition-all flex items-center gap-2.5';
-        btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span><span>${topicTitle}</span>`;
-        btn.onclick = () => selectTopic(topicTitle, btn);
+        btn.className = isSelected
+          ? 'topic-item text-right p-3.5 rounded-xl border-2 border-royalBlue bg-blue-50 text-sm font-extrabold text-royalBlue transition-all flex items-center gap-2.5 shadow-sm'
+          : 'topic-item text-right p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-royalBlue/60 text-sm font-bold text-deepNavy transition-all flex items-center gap-2.5';
+        btn.innerHTML = `<span class="w-6 h-6 rounded-full ${isSelected ? 'bg-royalBlue text-white' : 'bg-slate-100 text-slate-600'} text-xs font-black flex items-center justify-center flex-shrink-0">${idx + 1}</span><span>${topicTitle}</span>`;
+        btn.onclick = () => selectTopic(topicTitle);
         grid.appendChild(btn);
       });
     }
 
-    function selectTopic(topicTitle, clickedBtn) {
+    function selectTopic(topicTitle) {
       state.topic = topicTitle;
       document.getElementById('err-topic').classList.add('hidden');
-
-      document.querySelectorAll('.topic-item').forEach(btn => {
-        btn.className = 'topic-item text-right p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brandBlue/60 text-sm font-bold text-slate-800 transition-all flex items-center gap-2.5';
-      });
-      clickedBtn.className = 'topic-item text-right p-3.5 rounded-xl border-2 border-brandBlue bg-blue-50 text-sm font-extrabold text-brandBlue transition-all flex items-center gap-2.5 shadow-sm';
-
+      renderTopics(document.getElementById('topic-search').value);
       updateOrderSummary();
     }
 
-    // Bind text inputs for real-time summary updates
+    // Bind input listeners
+    document.getElementById('topic-search').addEventListener('input', (e) => {
+      renderTopics(e.target.value);
+    });
     document.getElementById('child-name').addEventListener('input', (e) => {
       state.childName = e.target.value.trim();
       if (state.childName) document.getElementById('err-child-name').classList.add('hidden');
@@ -1115,7 +1220,7 @@
     });
     document.getElementById('customer-phone').addEventListener('input', (e) => {
       state.phone = e.target.value.trim();
-      if (state.phone.length >= 10) document.getElementById('err-phone').classList.add('hidden');
+      if (state.phone.replace(/\D/g, '').length >= 11) document.getElementById('err-phone').classList.add('hidden');
       updateOrderSummary();
     });
     document.getElementById('customer-address').addEventListener('input', (e) => {
@@ -1129,7 +1234,7 @@
     });
 
     // =========================================================================
-    // 5. LIVE ORDER SPECIFICATION & PROGRESS UPDATER
+    // 4. LIVE ORDER SUMMARY & PROGRESS BAR
     // =========================================================================
     function updateOrderSummary() {
       document.getElementById('summary-order-code').textContent = state.orderCode;
@@ -1155,19 +1260,15 @@
         document.getElementById('sum-topic').textContent = state.topic || 'لم يُختر موضوع بعد';
       }
 
-      document.getElementById('sum-photo').textContent = state.hasPhoto
-        ? 'تم اختيارها (ستُرفق في واتساب) ✔'
-        : 'سيتم إرفاقها في واتساب 📸';
       document.getElementById('sum-phone').textContent = state.phone || '—';
       document.getElementById('sum-address').textContent = state.address || '—';
 
-      // Calculate progress percentage
       let completed = 0;
       if (state.childName) completed += 20;
       if (state.ageKey) completed += 20;
       if (state.productKey) completed += 15;
       if (state.productKey === 'coloring' || state.topic) completed += 15;
-      if (state.phone.length >= 10) completed += 15;
+      if (state.phone.replace(/\D/g, '').length >= 11) completed += 15;
       if (state.address.length >= 5) completed += 15;
 
       document.getElementById('progress-bar').style.width = Math.max(10, completed) + '%';
@@ -1175,7 +1276,7 @@
     }
 
     // =========================================================================
-    // 6. FORM VALIDATION & WHATSAPP MESSAGE GENERATION
+    // 5. VALIDATION & WHATSAPP SUBMISSION
     // =========================================================================
     function buildWhatsAppMessage() {
       const meta = PRODUCT_META[state.productKey];
@@ -1183,10 +1284,10 @@
         `👑 *طلب جديد — أنا بطل الحكاية*`,
         `🔖 *كود الطلب:* ${state.orderCode}`,
         `━━━━━━━━━━━━━━`,
-        `👶 *بيانات الطفل:*`,
+        `👶 *بيانات البطل الصغير:*`,
         `• الاسم: ${state.childName}`,
         `• النوع: ${state.gender}`,
-        `• السن: ${state.ageLabel}`,
+        `• الفئة العمرية: ${state.ageLabel}`,
         `━━━━━━━━━━━━━━`,
         `📖 *تفاصيل الطلب:*`,
         `• المنتج: ${meta.name} (${meta.pages})`,
@@ -1203,7 +1304,7 @@
         lines.push(`• ملاحظات إضافية: ${state.notes}`);
       }
       lines.push(`━━━━━━━━━━━━━━`);
-      lines.push(`📸 *سأقوم بإرفاق صورة الطفل في الرسالة التالية مباشرة.*`);
+      lines.push(`📸 *سأقوم بإرفاق صورة واضحة لوجه طفلي في الرسالة التالية مباشرة.*`);
       return lines.join('\n');
     }
 
@@ -1226,7 +1327,9 @@
         document.getElementById('err-topic').classList.remove('hidden');
         firstErrorEl = firstErrorEl || document.getElementById('step-2');
       }
-      if (!state.phone || state.phone.replace(/\D/g, '').length < 10) {
+
+      const digits = state.phone.replace(/\D/g, '');
+      if (!digits || digits.length < 11) {
         document.getElementById('err-phone').classList.remove('hidden');
         firstErrorEl = firstErrorEl || document.getElementById('step-3');
       }
@@ -1241,7 +1344,6 @@
         return;
       }
 
-      // Open confirmation modal
       const message = buildWhatsAppMessage();
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
@@ -1249,9 +1351,13 @@
       document.getElementById('modal-order-text').textContent = message;
       document.getElementById('whatsapp-send-link').href = waUrl;
 
+      // Show confirmation modal
       const modal = document.getElementById('confirm-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+
+      // Open WhatsApp in new tab
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
 
     function closeModal() {
@@ -1278,7 +1384,7 @@
     }
 
     // =========================================================================
-    // 7. FAQ ACCORDION & TOAST HELPER
+    // 6. FAQ ACCORDION, TOAST & MOBILE STICKY BAR VISIBILITY
     // =========================================================================
     function toggleFaq(btn) {
       const body = btn.nextElementSibling;
@@ -1297,6 +1403,22 @@
       toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
       }, 3000);
+    }
+
+    // Hide mobile sticky CTA bar when user reaches the order section
+    const mobileBar = document.getElementById('mobile-sticky-bar');
+    const orderSection = document.getElementById('order-section');
+    if ('IntersectionObserver' in window && mobileBar && orderSection) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            mobileBar.classList.add('translate-y-full');
+          } else {
+            mobileBar.classList.remove('translate-y-full');
+          }
+        });
+      }, { threshold: 0.1 });
+      observer.observe(orderSection);
     }
 
     // Initialize summary on load
